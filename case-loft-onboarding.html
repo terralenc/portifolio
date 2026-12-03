@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loft · Funil de onboarding · Teresa Alencar</title>
+<meta name="description" content="Portfólio de Teresa Alencar, Product Designer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+@font-face{font-family:"Realistic Nature";src:url("RealisticNature-Regular.otf");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Tempting";src:url("Tempting-Regular.otf");font-weight:400;font-style:normal;font-display:swap}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+@keyframes bdGira{to{transform:rotate(360deg)}}
+@keyframes bdGiraVolta{to{transform:rotate(-360deg)}}
+@keyframes bdAcende{0%,11%{background:#18261f;color:#f5a9bc;border-color:#18261f;transform:translate(-50%,-50%) scale(1.08)}14%,100%{background:#fffdf8;color:#221e1f;transform:translate(-50%,-50%) scale(1)}}
+@keyframes bdPulso{0%,22%{transform:scale(1.14);filter:drop-shadow(0 0 0 #f5a9bc)}30%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion: no-preference){
+.bd-orbita-a{animation:bdGiraVolta 16s linear infinite}
+.bd-orbita-b{animation:bdGira 14s linear infinite}
+.bd-passo{animation-name:bdAcende;animation-duration:8s;animation-iteration-count:infinite;animation-timing-function:ease-out}
+.bd-decidir{animation:bdPulso 4s ease-out 1s infinite}
+}
+@media (max-width: 1000px){.bd-host{flex-basis:100% !important;zoom:1.3}}
+@media (max-width: 760px){.bd-host{zoom:1.15}}
+@media (max-width: 560px){.bd-host{zoom:1}}
+@media (max-width: 460px){.bd-host{zoom:.86}}
+@media (max-width: 380px){.bd-host{zoom:.78}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f3eb}
+a{color:#a8432d}a:hover{color:#221e1f}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(2px,2px);box-shadow:none !important}
+a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.card{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:rotate(0deg) translateY(-6px) !important}
+@keyframes revela{from{opacity:0;transform:translateY(56px)}}
+@keyframes plxLento{from{transform:translateY(60px)}to{transform:translateY(-60px)}}
+@keyframes plxRapido{from{transform:translateY(180px) rotate(-8deg)}to{transform:translateY(-180px) rotate(8deg)}}
+@keyframes plxImg{from{transform:translateY(-7%) scale(1.16)}to{transform:translateY(7%) scale(1.16)}}
+@keyframes progresso{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes trilho{to{transform:translateX(calc(-100% + 100vw))}}
+@keyframes zoomTitulo{to{transform:scale(.86);opacity:.35}}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.revela{animation:revela linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+.plx-lento{animation:plxLento linear both;animation-timeline:view();animation-range:cover}
+.plx-rapido{animation:plxRapido linear both;animation-timeline:view();animation-range:cover}
+.plx-img{animation:plxImg linear both;animation-timeline:view();animation-range:cover}
+.progresso{animation:progresso linear both;animation-timeline:scroll(root)}
+.zoom-titulo{animation:zoomTitulo linear both;animation-timeline:view();animation-range:exit 0% exit 100%}
+.trilho-pista{height:1500px;view-timeline-name:--trilho}
+.trilho-palco{position:sticky;top:max(72px,calc(50vh - 290px));overflow:clip}
+.trilho{flex-wrap:nowrap !important;width:max-content;animation:trilho linear both;animation-timeline:--trilho;animation-range:contain 0% contain 100%}
+}
+}
+/* árvore de oportunidades */
+.arv-ramo::before{content:"";position:absolute;top:0;left:-12px;right:-12px;height:2px;background:#e06d53}
+.arv-ramo:first-child::before{left:50%}
+.arv-ramo:last-child::before{right:50%}
+.arv-ramo::after{content:"";position:absolute;top:0;left:calc(50% - 1px);width:2px;height:40px;background:#e06d53}
+.arv-ramo:nth-child(-n+2)::before{transform-origin:100% 50%}
+.arv-ramo:nth-child(n+3)::before{transform-origin:0 50%}
+.arv-tronco,.arv-liga,.arv-ramo::after{transform-origin:50% 0}
+@keyframes arvPop{from{opacity:0;scale:.6}}
+@keyframes arvSobe{from{opacity:0;translate:0 60px}}
+@keyframes arvLinhaY{from{transform:scaleY(0)}}
+@keyframes arvLinhaX{from{transform:scaleX(0)}}
+@keyframes arvSome{from{opacity:0}}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+.arvore{view-timeline-name:--arvore}
+.arv-raiz,.arv-tronco,.arv-ramo::before,.arv-ramo::after,.arv-op,.arv-nota,.arv-liga,.arv-exp{animation-timeline:--arvore;animation-fill-mode:both;animation-timing-function:linear}
+.arv-raiz{animation-name:arvPop;animation-range:cover 6% cover 14%}
+.arv-tronco{animation-name:arvLinhaY;animation-range:cover 13% cover 18%}
+.arv-ramo::before{animation-name:arvLinhaX;animation-range:cover 17% cover 23%}
+.arv-ramo::after{animation-name:arvLinhaY;animation-range:cover 22% cover 26%}
+.arv-op{animation-name:arvPop;animation-range:cover 25% cover 31%}
+.arv-nota{animation-name:arvSome;animation-range:cover 29% cover 34%}
+.arv-liga{animation-name:arvLinhaY;animation-range:cover 32% cover 36%}
+.arv-exp{animation-name:arvSobe;animation-range:cover 35% cover 43%}
+.arv-ramo:nth-child(2) .arv-op{animation-range:cover 26.5% cover 32.5%}
+.arv-ramo:nth-child(3) .arv-op{animation-range:cover 28% cover 34%}
+.arv-ramo:nth-child(4) .arv-op{animation-range:cover 29.5% cover 35.5%}
+.arv-ramo:nth-child(2) .arv-exp{animation-range:cover 37% cover 45%}
+.arv-ramo:nth-child(3) .arv-exp{animation-range:cover 39% cover 47%}
+.arv-ramo:nth-child(4) .arv-exp{animation-range:cover 41% cover 49%}
+}
+}
+@media (max-width: 900px){
+.arv-galhos{grid-template-columns:repeat(2,minmax(0,1fr)) !important;row-gap:40px !important}
+.arv-ramo::before{display:none}
+.arv-ramo{padding-top:24px !important}
+.arv-ramo::after{height:24px}
+}
+@media (max-width: 560px){
+.arv-galhos{grid-template-columns:1fr !important}
+}
+/* fim árvore de oportunidades */
+/* resultados */
+.res-palco{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:stretch}
+.res-ingressos{display:flex;flex-direction:column;gap:20px;justify-content:center}
+@keyframes resRaios{to{transform:rotate(360deg)}}
+@keyframes resPop{from{opacity:0;scale:.55}}
+@keyframes resEntra{from{opacity:0;translate:90px 0}}
+@keyframes resSobe{from{opacity:0;translate:0 70px}}
+@media (prefers-reduced-motion: no-preference){
+.res-raios{animation:resRaios 60s linear infinite}
+@supports (animation-timeline: view()){
+.res-destaque{animation:resSobe linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.res-numero{animation:resPop linear both;animation-timeline:view();animation-range:entry 30% cover 40%;transform-origin:0 100%}
+.res-ingresso{animation:resEntra linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+.res-ingresso:nth-child(2){animation-range:entry 10% cover 30%}
+.res-ingresso:nth-child(3){animation-range:entry 20% cover 36%}
+}
+}
+@media (max-width: 900px){.res-palco{grid-template-columns:1fr}}
+@media (max-width: 480px){.res-ingresso>div:first-child{flex-basis:108px !important}.res-ingresso>div:first-child span{font-size:30px !important}.res-destaque{padding:28px 24px !important;min-height:320px !important}}
+/* fim resultados */
+/* versão mobile */
+body{overflow-x:clip}
+@media (max-width: 1000px){[style*="position: sticky; top: 120px"]{position:static !important}}
+@media (max-height: 700px){.trilho-palco{padding-top:8px !important;padding-bottom:24px !important}}
+@media (max-width: 760px){
+header img{display:none !important}
+header>div{padding:6px 16px !important}
+section>div[style*="padding: 120px 24px"],footer>div[style*="padding: 120px 24px"]{padding-top:72px !important;padding-bottom:72px !important;gap:48px !important}
+section>div[style*="padding: 96px 24px 72px"]{padding-top:56px !important;gap:40px !important}
+section>div[style*="padding: 72px 24px"]{padding-top:48px !important;padding-bottom:48px !important}
+[style*="position: sticky; top: 120px"]{position:static !important}
+.plx-lento,.plx-rapido{animation:none !important}
+.trilho-secao{height:auto !important}
+.trilho-pista{height:auto !important}
+.trilho-cabeca{padding:64px 0 0 !important}
+.trilho-palco{position:static !important;min-height:0 !important;padding:8px 0 48px !important;gap:28px !important}
+.trilho{animation:none !important;width:auto !important;flex-wrap:nowrap !important;overflow-x:auto !important;scroll-snap-type:x mandatory;padding:24px 20px 32px !important;gap:20px !important;scrollbar-width:none}
+.trilho>*{flex:0 0 84% !important;scroll-snap-align:center}
+h1{font-size:clamp(44px,13vw,64px) !important}
+header+section>svg[style*="left: 4%"],header+section>.plx-lento,header+section>.plx-rapido{display:none !important}
+header+section>img.plx-rapido{display:block !important;width:84px !important;top:20px !important;right:16px !important}
+figure[style*="padding: 40px"],div[style*="padding: 40px; background: #fffdf8"]{padding:28px 22px !important}
+}
+/* fim versão mobile */
+</style>
+<link rel="preload" as="image" href="cereja-loading.webp">
+<style>
+html::before{content:"";position:fixed;inset:0;z-index:10000;background:#f7f3eb;opacity:0;pointer-events:none;transition:opacity .18s ease}
+html::after{content:"";position:fixed;left:50%;top:50%;width:86px;height:101px;margin:-50px 0 0 -43px;filter:drop-shadow(0 6px 8px rgba(34,30,31,.25));z-index:10001;background:url("cereja-loading.webp") center/contain no-repeat;opacity:0;pointer-events:none;transition:opacity .18s ease;transform-origin:50% 2%}
+html.cereja::before,html.cereja::after{opacity:1;pointer-events:auto}
+@keyframes cerejaBalanca{0%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(0deg) translateY(-8px)}100%{transform:rotate(16deg) translateY(0)}}
+@media (prefers-reduced-motion: no-preference){html.cereja::after{animation:cerejaBalanca .55s ease-in-out infinite alternate}}
+</style>
+<script>try{if(sessionStorage.getItem('cereja')==='1'){document.documentElement.classList.add('cereja');sessionStorage.removeItem('cereja')}}catch(e){}</script>
+<script>
+(function(){
+  var HASH='e9e240dcf0fee542894e1c76b457d1c2ccf3f68aa4b3d60b643e70456cfe9d66', CHAVE='case-liberado';
+  var raiz=document.documentElement;
+    raiz.classList.add('trancado');
+  function montar(){
+    var pagina=document.body.firstElementChild;
+    if(pagina)pagina.setAttribute('inert','');
+    var p=document.createElement('div');
+    p.className='portao';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.setAttribute('aria-labelledby','portao-titulo');
+    p.innerHTML='<form class="portao-cartao" novalidate>'+
+      '<span class="portao-selo">Case confidencial</span>'+
+      '<h1 id="portao-titulo" class="portao-titulo">Este case pede <em>senha</em></h1>'+
+      '<p class="portao-texto">Este case é confidencial. Digite a senha que você recebeu para ver o conteúdo.</p>'+
+      '<label class="portao-rotulo" for="portao-senha">Senha</label>'+
+      '<input id="portao-senha" class="portao-campo" type="password" autocomplete="current-password" required>'+
+      '<p class="portao-erro" role="alert" hidden>Senha incorreta. Tente de novo.</p>'+
+      '<button class="portao-botao" type="submit">Desbloquear case</button>'+
+      '<div class="portao-links"><a href="index.html">Voltar para a home</a><span>Não tem a senha? Escreva para teresa.castro.alencar@gmail.com</span></div>'+
+      '</form>';
+    document.body.appendChild(p);
+    var form=p.querySelector('form'),campo=p.querySelector('input'),erro=p.querySelector('.portao-erro');
+    setTimeout(function(){campo.focus()},50);
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var v=campo.value.trim();
+      var enc=new TextEncoder().encode(v);
+      (window.crypto&&crypto.subtle?crypto.subtle.digest('SHA-256',enc):Promise.reject()).then(function(buf){
+        var hex=Array.prototype.map.call(new Uint8Array(buf),function(b){return ('0'+b.toString(16)).slice(-2)}).join('');
+        if(hex===HASH){
+          if(pagina)pagina.removeAttribute('inert');
+          p.classList.add('saindo');raiz.classList.remove('trancado');
+          setTimeout(function(){p.remove()},300);
+        }else{
+          erro.hidden=false;campo.setAttribute('aria-invalid','true');campo.select();
+          form.classList.remove('treme');void form.offsetWidth;form.classList.add('treme');
+        }
+      }).catch(function(){erro.hidden=false;erro.textContent='Não foi possível verificar a senha neste navegador.'});
+    });
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar);else montar();
+})();
+</script>
+<style>
+html.trancado body{overflow:hidden}
+html.trancado body>*:not(.portao){filter:blur(14px);pointer-events:none;user-select:none}
+.portao{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(36,19,27,.86);transition:opacity .3s ease}
+.portao.saindo{opacity:0}
+.portao-cartao{width:100%;max-width:460px;box-sizing:border-box;display:flex;flex-direction:column;gap:14px;padding:36px 32px 28px;background:#fffdf8;color:#221e1f;border:2px solid #a8432d;border-radius:18px;box-shadow:6px 6px 0 #a8432d;font-family:"Plus Jakarta Sans",system-ui,sans-serif;position:relative}
+.portao-selo{position:absolute;top:-16px;left:24px;padding:6px 14px;border-radius:9999px;border:2px solid #a8432d;background:#18261f;color:#f5a9bc;font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:12px;line-height:16px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+.portao-titulo{margin:0;font-family:"Realistic Nature",Georgia,serif;font-weight:400;font-size:36px;line-height:1.05;text-shadow:2px 2px 0 #d96b52}
+.portao-titulo em{font-style:normal;color:#a8432d;text-shadow:2px 2px 0 #f5a9bc}
+.portao-texto{margin:0;font-size:15px;line-height:24px;color:#5e5650}
+.portao-rotulo{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-size:13px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;margin-top:6px}
+.portao-campo{min-height:48px;box-sizing:border-box;padding:12px 16px;font-size:16px;border:2px solid #221e1f;border-radius:12px;background:#f7f3eb;color:#221e1f;font-family:inherit}
+.portao-campo:focus{outline:2px solid #221e1f;outline-offset:2px}
+.portao-campo[aria-invalid=true]{border-color:#a8432d}
+.portao-erro{margin:0;font-size:14px;color:#a8432d;font-weight:600}
+.portao-botao{min-height:48px;margin-top:4px;padding:12px 24px;border-radius:9999px;border:2px solid #a8432d;background:#a8432d;color:#f7f3eb;box-shadow:4px 4px 0 #221e1f;font:600 15px/20px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:transform .15s ease}
+.portao-botao:hover{transform:translate(-2px,-2px)}
+.portao-botao:active{transform:translate(2px,2px);box-shadow:none}
+.portao-botao:focus-visible{outline:2px solid #221e1f;outline-offset:3px}
+.portao-links{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:13px;line-height:19px;color:#5e5650}
+.portao-links a{color:#a8432d;font-weight:600}
+@keyframes treme{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+@media (prefers-reduced-motion: no-preference){.portao-cartao.treme{animation:treme .35s ease}}
+</style>
+</head>
+<body>
+<div style="width: 100%; background: #f7f3eb; color: #221e1f; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif">
+<!-- NAVEGAÇÃO fixa com barra de progresso -->
+<header style="position: sticky; top: 0; z-index: 20; background: #fffdf8; border-bottom: 2px solid #221e1f">
+<div style="max-width: 1160px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="index.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: #221e1f; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Voltar para a home</a>
+
+<img src="logo-teresa-alencar.png" alt="Pasted image" width="233" height="141" style="width: 165px; height: 100px">
+<a href="case-loft-avaliacao.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; color: #a8432d; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 14px; line-height: 20px; font-weight: 600">Próximo case<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div aria-hidden="true" style="height: 4px; background: #efe6d8"><div class="progresso" style="height: 4px; background: #a8432d; transform-origin: 0 50%"></div></div>
+</header>
+<!-- HERO · Floresta -->
+<section data-theme="floresta" style="position: relative; overflow: clip; background: #18261f; color: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay"><filter id="graoHero"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoHero)"></rect></svg>
+
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 96px 24px 72px; display: flex; flex-direction: column; gap: 56px">
+<div class="zoom-titulo" style="display: flex; flex-direction: column; align-items: center; gap: 24px; text-align: center; transform-origin: 50% 0">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #b8b0a4">Case 02 · Loft</p>
+<h1 style="margin: 0; max-width: 1000px; font-family: &quot;Tempting&quot;, &quot;Pinyon Script&quot;, cursive; font-weight: 400; font-size: clamp(52px, 8vw, 112px); line-height: 0.95; letter-spacing: -0.01em; color: #f5a9bc; text-shadow: 0 0 18px #f5a9bc73">Loft · Funil de <em style="color: #e06d53">onboarding</em></h1>
+<p style="margin: 0; max-width: 640px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px; color: #f7f3eb">Melhorias no onboarding do app da Loft para aumentar a conversão e a qualidade dos leads, com testes A/B/C e fakedoors.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; color: #f7f3eb"><span style="padding: 4px 10px; border: 1px solid #a39b8f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">UX Design</span><span style="padding: 4px 10px; border: 1px solid #a39b8f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Otimização</span><span style="padding: 4px 10px; border: 1px solid #a39b8f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Conversão</span></div>
+</div>
+
+<dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px 40px"><div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: #b8b0a4">Papel</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #f7f3eb">Product Designer</dd></div><div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: #b8b0a4">Empresa</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #f7f3eb">Loft</dd></div><div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: #b8b0a4">Duração</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #f7f3eb">Poucas semanas</dd></div><div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: #b8b0a4">Métodos</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: #f7f3eb">Testes A/B/C · Fakedoor</dd></div></dl>
+</div>
+</section>
+<!-- ROTEIRO · índice em ingressos -->
+<section data-theme="creme" style="position: relative; overflow: clip; background: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoRoteiro"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoRoteiro)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 72px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; align-items: center; gap: 16px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #a8432d">Roteiro do case</p>
+<span aria-hidden="true" style="flex: 1 1 auto; border-top: 1px dashed #d9cfc2"></span>
+</div>
+<nav aria-label="Capítulos do case" class="revela" style="display: flex; flex-wrap: wrap; gap: 24px"><a class="card" href="#contexto" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-1.2deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 01</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Contexto</span>
+</a><a class="card" href="#processo" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.8deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 02</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Processo</span>
+</a><a class="card" href="#descoberta" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.6deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 03</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Descoberta</span>
+</a><a class="card" href="#entrega" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(1deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 04</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Solução</span>
+</a><a class="card" href="#testes" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.8deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 05</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Validação</span>
+</a><a class="card" href="#resultados" style="flex: 1 1 150px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 140px; padding: 20px; box-sizing: border-box; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.6deg); text-decoration: none; color: #221e1f">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Cap. 06</span>
+<span style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-size: 26px; line-height: 1.1">Resultados</span>
+</a></nav>
+</div>
+</section>
+<!-- CAP 01 · Contexto · Creme · título fixo ao rolar -->
+<section id="contexto" data-theme="creme" style="position: relative; overflow: clip; background: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoContexto"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoContexto)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 96px">
+<div style="display: flex; flex-wrap: wrap; gap: 64px">
+<div style="flex: 1 1 340px; align-self: flex-start; position: sticky; top: 120px; display: flex; flex-direction: column; gap: 20px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #a8432d">Capítulo 01 · Contexto</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #221e1f; text-shadow: 2px 2px 0 #d96b52">O <em style="font-style: normal; color: #a8432d; text-shadow: 2px 2px 0 #f5a9bc">problema</em></h2>
+</div>
+<div style="flex: 1 1 480px; max-width: 620px; display: flex; flex-direction: column; gap: 28px">
+<p class="revela" style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px; color: #221e1f">Quando eu era Product Designer do app, tínhamos uma taxa alta de abandono no funil de onboarding, da primeira sessão da pessoa até a conclusão do onboarding.</p><p class="revela" style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Em um mês, chegavam cerca de 160 mil novas pessoas usuárias. Dessas, só ~30 mil concluíam o onboarding (~19%) e chegavam à listagem de imóveis.</p><p class="revela" style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Para otimizar o onboarding do app, mapeamos oportunidades para gerar experimentos e aumentar a conversão.</p>
+<blockquote class="revela" style="margin: 16px 0 0; padding: 28px 0 0; border-top: 2px solid #221e1f">
+<p style="margin: 0; font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 32px; line-height: 1.2; color: #a8432d">160 mil novas pessoas por mês. Só 19% chegavam até a listagem.</p>
+</blockquote>
+</div>
+</div>
+<figure class="revela" style="margin: 0; display: flex; flex-direction: column; gap: 14px">
+<div class="card" style="padding: 14px; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.8deg)"><img src="loft-onboarding-fluxo.gif" alt="Animação do fluxo no app: telas “Sonhe sem paredes”, “O que você procura?” e “A Loft ainda não trabalha com aluguel de imóveis”" style="display: block; width: 100%; height: auto; aspect-ratio: 1162 / 548; object-fit: cover; box-sizing: border-box; border: 2px dashed #a8432d; border-radius: 12px"></div>
+<figcaption style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650">O fluxo no app · Fakedoor de aluguel</figcaption>
+</figure>
+</div>
+</section>
+<!-- CAP 02 · Processo · Rosa · trilho horizontal ao rolar -->
+<section id="processo" class="trilho-secao" style="position: relative; background: #f5a9bc; color: #221e1f; border-bottom: 2px solid #221e1f">
+<div class="trilho-cabeca" style="padding: 96px 0 8px">
+<div style="max-width: 1160px; width: 100%; margin: 0 auto; padding: 0 24px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 48px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 640px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #221e1f">Capítulo 02 · Processo</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #221e1f">Guiado por <em style="font-style: normal; color: #a8432d">dados</em></h2>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px">Seguimos uma abordagem orientada a dados, combinando análises quantitativas com insights qualitativos para otimizar o onboarding.</p>
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #221e1f">Role para assistir às cenas →</p>
+</div>
+<figure class="bd-host" style="flex: 0 0 auto; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px">
+<div role="img" aria-label="Ciclo do Business Design: idear, decidir, levantar hipóteses, experimentar, aprender, decidir de novo, avaliar e prototipar o negócio, em loop entre Business Design e Teste" style="position: relative; width: 403px; height: 374px">
+<div class="bd-orbita-a" aria-hidden="true" style="position: absolute; left: 36px; top: 29px; width: 216px; height: 216px; box-sizing: border-box; border: 2px dashed #a8432d; border-radius: 50%"><span style="position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #a8432d; box-shadow: 0 0 0 3px #f5a9bc"></span></div>
+<div class="bd-orbita-b" aria-hidden="true" style="position: absolute; left: 182px; top: 160px; width: 184px; height: 184px; box-sizing: border-box; border: 2px dashed #221e1f; border-radius: 50%"><span style="position: absolute; left: 50%; top: -7px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #221e1f; box-shadow: 0 0 0 3px #f5a9bc"></span></div>
+<div aria-hidden="true" style="position: absolute; left: 68px; top: 61px; width: 151px; height: 151px; box-sizing: border-box; border-radius: 50%; background: #a8432d; border: 2px solid #221e1f; box-shadow: 6px 6px 0 #221e1f; display: flex; align-items: center; justify-content: center; text-align: center; color: #f7f3eb; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-size: 30px; line-height: 1">Business<br>Design</div>
+<div aria-hidden="true" style="position: absolute; left: 212px; top: 190px; width: 124px; height: 124px; box-sizing: border-box; border-radius: 50%; background: #fffdf8; border: 2px solid #221e1f; box-shadow: 6px 6px 0 #a8432d; display: flex; align-items: center; justify-content: center; color: #221e1f; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-size: 30px; line-height: 1">Teste</div>
+<div class="bd-decidir" aria-hidden="true" style="position: absolute; left: 166px; top: 152px; width: 88px; height: 88px; box-sizing: border-box; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); background: #18261f; display: flex; align-items: center; justify-content: center; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase">Decidir</div>
+<span class="bd-passo" style="position: absolute; left: 220px; top: 60px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 0s">Idear</span>
+<span class="bd-passo" style="position: absolute; left: 355px; top: 205px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 2s">Hipótese</span>
+<span class="bd-passo" style="position: absolute; left: 344px; top: 317px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 3s">Experimentar</span>
+<span class="bd-passo" style="position: absolute; left: 229px; top: 343px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 4s">Aprender</span>
+<span class="bd-passo" style="position: absolute; left: 37px; top: 137px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 6s">Avaliar</span>
+<span class="bd-passo" style="position: absolute; left: 68px; top: 60px; transform: translate(-50%, -50%); white-space: nowrap; padding: 5px 10px; border-radius: 9999px; border: 1.5px solid #221e1f; background: #fffdf8; color: #221e1f; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; animation-delay: 7s">Protótipo</span>
+</div>
+<figcaption style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #221e1f">Framework · Business Design</figcaption>
+</figure>
+
+</div>
+</div>
+<div class="trilho-pista">
+<div class="trilho-palco" style="display: flex; flex-direction: column; justify-content: center; padding: 24px 0 72px">
+<div class="trilho" style="display: flex; flex-wrap: wrap; gap: 40px; padding: 24px max(24px, calc((100vw - 1112px) / 2)) 24px; box-sizing: border-box">
+<article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-1.2deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 01</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">01</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Pesquisa e análise</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Revisão do Firebase Analytics, gravações de sessão, feedback do atendimento e testes anteriores de onboarding para achar os pontos de abandono.</p>
+</article><article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.8deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 02</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">02</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Hipóteses</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Etapas demais no fluxo, confusão sobre a intenção (comprar ou vender), possível interesse em aluguel e necessidade de um texto mais inclusivo.</p>
+</article><article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.6deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 03</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">03</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Mapa de oportunidades</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Uma árvore de oportunidades com o impacto esperado de cada melhoria, priorizada pela matriz RICE (alcance, impacto, confiança e esforço).</p>
+</article><article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(1deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 04</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">04</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Design colaborativo</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Trabalho junto com produto, engenharia e marketing, para alinhar os objetivos do negócio às necessidades das pessoas.</p>
+</article><article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.8deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 05</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">05</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Testes iterativos</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Em vez de um grande lançamento, mudanças pequenas e mensuráveis, testadas de forma independente e reversíveis se preciso.</p>
+</article><article class="card" style="flex: 0 0 360px; position: relative; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 28px; box-sizing: border-box; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.6deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Cena 06</span>
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-style: italic; font-size: 88px; line-height: 0.8; color: #efe6d8; text-shadow: 2px 2px 0 #a8432d">06</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Decisões com dados</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #5e5650">Cada decisão de design foi validada com métricas quantitativas e feedback qualitativo, para resolver problemas reais.</p>
+</article>
+</div>
+</div>
+</div>
+</section>
+<!-- CAP 03 · Descoberta · Floresta · cards revelados -->
+<section id="descoberta" data-theme="floresta" style="position: relative; overflow: clip; background: #18261f; color: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay"><filter id="graoDescoberta"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoDescoberta)"></rect></svg>
+<span class="plx-rapido" aria-hidden="true" style="position: absolute; left: 4%; top: 30%; color: #e06d53"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 64px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #b8b0a4">Capítulo 03 · Descoberta</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #f5a9bc; text-shadow: 0 0 18px #f5a9bc73">O que <em style="font-style: normal; color: #e06d53">descobrimos</em></h2>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px; color: #f7f3eb">Seguindo o mesmo processo do primeiro case, analisamos dois pilares: os dados quantitativos do Firebase e do Analytics, triangulados com outras análises do site, e os qualitativos, de um teste de usabilidade somado aos dados do time de atendimento (CX).</p>
+</div>
+<figure class="revela" style="margin: 0; align-self: center; width: 100%; max-width: 860px; display: flex; flex-direction: column; gap: 14px">
+<div class="card" style="padding: 14px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-0.6deg)"><img src="loft-onboarding-pilares.png" alt="Os dois pilares da descoberta: dados quantitativos (Firebase e Analytics) e dados qualitativos (teste de usabilidade e time de CX)" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; border-radius: 12px"></div>
+<figcaption style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #b8b0a4">Os dois pilares · Quantitativo e qualitativo</figcaption>
+</figure>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px"><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-1deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Motivação</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Para quem já buscava um apartamento com condições específicas, o onboarding funcionava bem. Quem estava na fase exploratória se perdia no começo.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(0.8deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Aluguel</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Os dados de CX mostravam dúvidas sobre se a Loft também trabalhava com aluguel.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-0.6deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Confusão</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">O texto de uma tela do onboarding passava uma sensação binária: ou eu só posso comprar, ou só vender.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(1.1deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Etapas</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Algumas pessoas pulavam as etapas e preferiam ir direto para os filtros dentro do app.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-0.8deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Cidades</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">A segunda maior queda acontecia na tela de seleção de cidade.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-1deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Bloqueio</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">A maior queda estava na tela de escolha de perfil (Comprador ou Vendedor): 60% de abandono.</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 28px 24px; background: #21342a; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(0.8deg)">
+<span style="color: #f5a9bc"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Casas</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">No teste de usabilidade, as pessoas perguntavam se a Loft não trabalhava com imóveis na planta.</p>
+</article></div></div>
+<div style="display: flex; flex-direction: column; gap: 24px; padding-top: 48px; border-top: 1px solid #33473c">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #b8b0a4">Árvore de oportunidades</p>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px; color: #f7f3eb">Com os achados, montamos uma árvore de oportunidades para entender quais experimentos poderiam evoluir o onboarding, e priorizamos tudo com o time usando a matriz RICE. Estes foram os experimentos escolhidos:</p>
+</div>
+<div class="arvore" role="group" aria-label="Árvore de oportunidades: da meta às oportunidades e aos quatro experimentos escolhidos" style="display: flex; flex-direction: column; align-items: center; padding-top: 16px">
+<div class="arv-raiz" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 20px 32px; background: #f5a9bc; color: #221e1f; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; text-align: center; max-width: 420px">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Meta</span>
+<span style="font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-size: 28px; line-height: 1.15">Mais pessoas concluindo o onboarding</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 14px; line-height: 20px">Hoje, só ~19% chegam à listagem</span>
+</div>
+<span class="arv-tronco" aria-hidden="true" style="display: block; width: 2px; height: 40px; background: #e06d53"></span>
+<ul class="arv-galhos" style="list-style: none; margin: 0; padding: 0; width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<li class="arv-ramo" style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; min-width: 0">
+<div class="arv-op" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #21342a; border: 2px solid #e06d53; border-radius: 9999px; text-align: center">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #f5a9bc">Oportunidade</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 21px; font-weight: 600; color: #f7f3eb">Dúvida sobre aluguel</span>
+</div>
+<p class="arv-nota" style="margin: 10px 0 0; min-height: 38px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: #b8b0a4; text-align: center">Os dados de CX mostravam pessoas perguntando se a Loft alugava imóveis.</p>
+<span class="arv-liga" aria-hidden="true" style="display: block; width: 2px; height: 32px; margin-top: 12px; background: #e06d53"></span>
+<div class="arv-exp" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Experimento 01</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.15">Fakedoor de aluguel</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 24px; color: #5e5650">Entender se quem abandonava o fluxo, na verdade, buscava aluguel.</p>
+</div>
+</li>
+<li class="arv-ramo" style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; min-width: 0">
+<div class="arv-op" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #21342a; border: 2px solid #e06d53; border-radius: 9999px; text-align: center">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #f5a9bc">Oportunidade</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 21px; font-weight: 600; color: #f7f3eb">Tela de perfil binária</span>
+</div>
+<p class="arv-nota" style="margin: 10px 0 0; min-height: 38px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: #b8b0a4; text-align: center">60% de queda na escolha entre Comprador ou Vendedor.</p>
+<span class="arv-liga" aria-hidden="true" style="display: block; width: 2px; height: 32px; margin-top: 12px; background: #e06d53"></span>
+<div class="arv-exp" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Experimento 02</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.15">Teste de texto</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 24px; color: #5e5650">Deixar o texto da tela de perfil mais abrangente e menos binário.</p>
+</div>
+</li>
+<li class="arv-ramo" style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; min-width: 0">
+<div class="arv-op" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #21342a; border: 2px solid #e06d53; border-radius: 9999px; text-align: center">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #f5a9bc">Oportunidade</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 21px; font-weight: 600; color: #f7f3eb">Queda na seleção de cidade</span>
+</div>
+<p class="arv-nota" style="margin: 10px 0 0; min-height: 38px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: #b8b0a4; text-align: center">A segunda maior queda do funil.</p>
+<span class="arv-liga" aria-hidden="true" style="display: block; width: 2px; height: 32px; margin-top: 12px; background: #e06d53"></span>
+<div class="arv-exp" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Experimento 03</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.15">Não achou sua cidade</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 24px; color: #5e5650">Deixar quem não encontrava a cidade informar onde está, e captar o lead.</p>
+</div>
+</li>
+<li class="arv-ramo" style="position: relative; display: flex; flex-direction: column; align-items: center; padding-top: 40px; min-width: 0">
+<div class="arv-op" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; background: #21342a; border: 2px solid #e06d53; border-radius: 9999px; text-align: center">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #f5a9bc">Oportunidade</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 21px; font-weight: 600; color: #f7f3eb">Etapas demais no começo</span>
+</div>
+<p class="arv-nota" style="margin: 10px 0 0; min-height: 38px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 13px; line-height: 19px; color: #b8b0a4; text-align: center">Muita gente pulava as etapas e ia direto para os filtros.</p>
+<span class="arv-liga" aria-hidden="true" style="display: block; width: 2px; height: 32px; margin-top: 12px; background: #e06d53"></span>
+<div class="arv-exp" style="width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 22px 20px; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #a8432d">Experimento 04</span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 26px; line-height: 1.15">Teste de etapas</h3>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 24px; color: #5e5650">Tirar etapas do onboarding e ver se elas pesavam na experiência de quem chega.</p>
+</div>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- CAP 04 · Entrega · Creme · tela fixa + lista -->
+<section id="entrega" data-theme="creme" style="position: relative; overflow: clip; background: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoEntrega"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoEntrega)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-wrap: wrap-reverse; gap: 64px; align-items: flex-start">
+<div style="flex: 1 1 400px; position: sticky; top: 120px">
+<div class="card" style="position: relative; padding: 14px; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-1deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Em cartaz</span>
+<img src="loft-fakedoor.png" alt="Fakedoor de aluguel: telas “Sonhe sem paredes”, “O que você procura?” e confirmação, com +2.643 cliques e +1.300 respostas" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; border: 2px dashed #a8432d; border-radius: 12px">
+</div>
+</div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #a8432d">Capítulo 04 · Solução</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #221e1f; text-shadow: 2px 2px 0 #d96b52">O que <em style="font-style: normal; color: #a8432d; text-shadow: 2px 2px 0 #f5a9bc">entregamos</em></h2>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px">Com base nos experimentos, implementamos estas mudanças:</p>
+<ol style="margin: 8px 0 0; padding: 0; list-style: none; border-bottom: 1px solid #d9cfc2"><li class="revela" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #d9cfc2">
+<span style="flex: 0 0 auto; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 26px; font-weight: 600; letter-spacing: 0.24em; color: #a8432d">01</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #221e1f"><strong style="font-weight: 600">Onboarding simplificado.</strong> Tiramos as etapas de bairro e filtros do fluxo inicial, com menos pontos de abandono.</span>
+</li><li class="revela" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #d9cfc2">
+<span style="flex: 0 0 auto; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 26px; font-weight: 600; letter-spacing: 0.24em; color: #a8432d">02</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #221e1f"><strong style="font-weight: 600">Texto mais inclusivo.</strong> Reescrevemos os textos para acabar com a escolha binária (comprar OU vender), deixando a experiência mais fluida para quem está explorando.</span>
+</li><li class="revela" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #d9cfc2">
+<span style="flex: 0 0 auto; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 26px; font-weight: 600; letter-spacing: 0.24em; color: #a8432d">03</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #221e1f"><strong style="font-weight: 600">Validação do aluguel.</strong> O fakedoor de aluguel invalidou a hipótese inicial, mas trouxe aprendizados valiosos e melhorou a qualidade dos leads.</span>
+</li><li class="revela" style="display: flex; gap: 20px; align-items: flex-start; padding: 20px 0; border-top: 1px solid #d9cfc2">
+<span style="flex: 0 0 auto; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 26px; font-weight: 600; letter-spacing: 0.24em; color: #a8432d">04</span>
+<span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 28px; color: #221e1f"><strong style="font-weight: 600">Experiência progressiva.</strong> Redesenhamos a jornada para a pessoa chegar mais rápido ao conteúdo, deixando a personalização para depois.</span>
+</li></ol>
+<div style="display: flex; flex-direction: column; gap: 12px; padding-top: 8px"><p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650">Ferramentas e métodos</p><div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Firebase Analytics</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Testes A/B/C</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Fakedoor</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Matriz RICE</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Testes de usabilidade</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Insights de CX</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Árvore de oportunidades</span><span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Jornada do usuário</span></div></div>
+</div>
+</div>
+</section>
+<!-- CAP 05 · Testes · Ameixa -->
+<section id="testes" data-theme="ameixa" style="position: relative; overflow: clip; background: #24131b; color: #f7f3eb; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay"><filter id="graoTestes"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoTestes)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 720px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #c9a9b3">Capítulo 05 · Validação</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #f5a9bc; text-shadow: 0 0 18px #f5a9bc73">Como <em style="font-style: normal; color: #e06d53">validamos</em></h2>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px">Para validar as hipóteses e garantir resultados, combinamos métodos quantitativos e qualitativos:</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px"><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 28px 24px; background: #331c27; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-1deg)">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; background: #f5a9bc; color: #221e1f; border: 2px solid #e06d53"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Testes A/B/C</h3><p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Três variações do onboarding: A sem as etapas de bairro e filtros, B só sem bairro, C só sem filtros.</p><p style="margin: 0; padding-top: 12px; border-top: 1px solid #45293a; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a9b3">Resultado: a versão A converteu 15% a mais</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 28px 24px; background: #331c27; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(0.8deg)">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; background: #f5a9bc; color: #221e1f; border: 2px solid #e06d53"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Fakedoor de aluguel</h3><p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Uma experiência “falsa” para medir o interesse em aluguel: 2.643 cliques em “Não encontrou o que procura?” e 1.300 respostas no formulário.</p><p style="margin: 0; padding-top: 12px; border-top: 1px solid #45293a; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a9b3">Resultado: hipótese invalidada, só 11% queriam aluguel</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 28px 24px; background: #331c27; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(-0.6deg)">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; background: #f5a9bc; color: #221e1f; border: 2px solid #e06d53"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Testes de usabilidade</h3><p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Sessões moderadas que mostraram a confusão na tela “Comprador ou Vendedor” e os pontos de abandono na navegação.</p><p style="margin: 0; padding-top: 12px; border-top: 1px solid #45293a; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a9b3">Resultado: feedback qualitativo do fluxo completo</p>
+</article></div><div class="revela"><article class="card" style="height: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px; padding: 28px 24px; background: #331c27; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; transform: rotate(1deg)">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 9999px; background: #f5a9bc; color: #221e1f; border: 2px solid #e06d53"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"></rect><path d="M3 10h18M9 10v10"></path></svg></span>
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 28px; line-height: 1.15; color: #f5a9bc">Análise de dados</h3><p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 16px; line-height: 26px; color: #f7f3eb">Firebase e Analytics para medir abandono por etapa, tempo médio de conclusão e métricas antes e depois das mudanças.</p><p style="margin: 0; padding-top: 12px; border-top: 1px solid #45293a; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #c9a9b3">Resultado: pessoas segmentadas por comportamento</p>
+</article></div></div>
+
+</div>
+</section>
+<!-- CAP 06 · Resultados · Rosa -->
+<section id="resultados" style="position: relative; overflow: clip; background: #f5a9bc; color: #221e1f; border-bottom: 2px solid #221e1f">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoResultados"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoResultados)"></rect></svg>
+<img class="plx-rapido" src="adesivo-design.png" alt="" aria-hidden="true" style="position: absolute; left: 3%; bottom: 120px; width: 130px; height: auto; pointer-events: none">
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 680px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #221e1f">Capítulo 06 · Resultados</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5vw, 64px); line-height: 1.02; letter-spacing: -0.01em; color: #221e1f">E <em style="font-style: normal; color: #a8432d">então</em>?</h2>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 18px; line-height: 30px">Partimos da premissa de que trazer leads mais qualificados para o app aumentaria a conversão. Para isso, precisávamos entender se estávamos perdendo leads qualificados no onboarding, ou só pessoas sem interesse na nossa proposta.</p>
+</div>
+
+</div>
+<div class="res-palco">
+<article class="res-destaque" style="position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 14px; min-height: 420px; padding: 40px; box-sizing: border-box; background: #18261f; color: #f7f3eb; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 8px 8px 0 #a8432d">
+<svg class="res-raios" aria-hidden="true" viewBox="0 0 200 200" style="position: absolute; right: -120px; top: -120px; width: 420px; height: 420px; fill: #f5a9bc; opacity: 0.1; pointer-events: none"><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(0 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(15 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(30 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(45 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(60 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(75 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(90 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(105 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(120 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(135 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(150 100 100)"></rect><rect x="98" y="0" width="4" height="200" rx="2" transform="rotate(165 100 100)"></rect></svg>
+<span aria-hidden="true" style="position: absolute; left: 36px; top: 32px; display: flex; gap: 6px; color: #f5a9bc"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span>
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 14px; line-height: 18px; font-weight: 600; letter-spacing: 0.32em; text-transform: uppercase; color: #f5a9bc">Resultado principal</span>
+<span class="res-numero" style="display: block; font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: clamp(64px, 8.7vw, 130px); line-height: 0.85; font-weight: 400; letter-spacing: -0.02em; white-space: nowrap; color: #f5a9bc; text-shadow: 0 0 28px #f5a9bc73">+6 p.p.</span>
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 20px; line-height: 24px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: #f7f3eb">Conversão no onboarding</span>
+<p style="margin: 0; max-width: 420px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 27px; color: #b8b0a4">Em poucas semanas, a taxa de conclusão subiu de 19% para 25%.</p>
+</article>
+<div class="res-ingressos">
+<article class="res-ingresso" style="display: flex; align-items: stretch; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 14px; box-shadow: 5px 5px 0 #221e1f; overflow: hidden">
+<div style="flex: 0 0 150px; display: flex; align-items: center; justify-content: center; padding: 18px 10px; box-sizing: border-box; background: #a8432d; border-right: 2px dashed #f7f3eb"><span style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 38px; line-height: 1; white-space: nowrap; color: #f7f3eb">+15%</span></div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 22px; min-width: 0">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Versão A</span>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 23px; color: #5e5650">Tirar as etapas de bairro e filtros aumentou bastante a conversão.</p>
+</div>
+</article>
+<article class="res-ingresso" style="display: flex; align-items: stretch; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 14px; box-shadow: 5px 5px 0 #221e1f; overflow: hidden">
+<div style="flex: 0 0 150px; display: flex; align-items: center; justify-content: center; padding: 18px 10px; box-sizing: border-box; background: #221e1f; border-right: 2px dashed #f7f3eb"><span style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 38px; line-height: 1; white-space: nowrap; color: #f7f3eb">2.643</span></div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 22px; min-width: 0">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Cliques no fakedoor</span>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 23px; color: #5e5650">E 1.300 respostas no formulário de intenção.</p>
+</div>
+</article>
+<article class="res-ingresso" style="display: flex; align-items: stretch; background: #fffdf8; color: #221e1f; border: 2px solid #221e1f; border-radius: 14px; box-shadow: 5px 5px 0 #221e1f; overflow: hidden">
+<div style="flex: 0 0 150px; display: flex; align-items: center; justify-content: center; padding: 18px 10px; box-sizing: border-box; background: #e06d53; border-right: 2px dashed #f7f3eb"><span style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 38px; line-height: 1; white-space: nowrap; color: #221e1f">11%</span></div>
+<div style="display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 18px 22px; min-width: 0">
+<span style="font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase">Interesse em aluguel</span>
+<p style="margin: 0; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 23px; color: #5e5650">Bem menos do que imaginávamos.</p>
+</div>
+</article>
+</div>
+</div>
+<div class="revela" style="margin-top: 24px; padding: 40px; background: #fffdf8; border: 2px solid #221e1f; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; display: flex; flex-direction: column; gap: 16px">
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 34px; line-height: 1.15">Principais aprendizados</h3>
+<ul style="margin: 0; padding: 0; list-style: none"><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">Quem estava na fase exploratória tinha dificuldade com o fluxo binário (comprar ou vender).</span></li><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">Tirar as etapas de filtros e bairro aumentou bastante a conversão (+15%).</span></li><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">O interesse em aluguel era menor do que pensávamos (só 11%), e a maioria das respostas pedia outros produtos da Loft, que ainda não estavam no app. Esses leads foram direcionados para a operação.</span></li><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">O fakedoor não prejudicou a conversão: ela aumentou, porque filtrou as pessoas qualificadas. Também descobrimos campanhas em outros sites trazendo pessoas não qualificadas para o app.</span></li><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">Um texto mais inclusivo e menos binário melhorou a experiência.</span></li><li style="display: flex; gap: 16px; align-items: flex-start; padding: 16px 0; border-top: 1px solid #d9cfc2"><span style="color: #a8432d; padding-top: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style=""><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></span><span style="font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 17px; line-height: 28px">O projeto inteiro levou poucas semanas, com impacto imediato.</span></li></ul>
+</div>
+</div>
+</section>
+<!-- PRÓXIMO CASE · Ameixa -->
+<footer data-theme="ameixa" style="position: relative; overflow: clip; background: #24131b; color: #f7f3eb">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay"><filter id="graoProximo"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoProximo)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 120px 24px 48px; display: flex; flex-direction: column; gap: 48px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #c9a9b3">Próxima sessão</p>
+<a class="card revela" href="case-loft-avaliacao.html" style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 28px; background: #331c27; border: 2px solid #e06d53; border-radius: 18px; box-shadow: 6px 6px 0 #e06d53; text-decoration: none; color: #f7f3eb; transform: rotate(-0.6deg)">
+<div style="flex: 1 1 320px; max-width: 460px"><img src="loft-avaliacao-capa.png" alt="Capa do case Loft Avaliação no app: tela do app da Loft" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; border-radius: 12px"></div>
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #c9a9b3">Case 03 · Loft · UX Design · Feedback</p>
+<span style="font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-size: clamp(36px, 4vw, 56px); line-height: 1.02; color: #f5a9bc; text-shadow: 0 0 18px #f5a9bc73">Loft · Avaliação <em style="font-style: normal; color: #e06d53">no app</em></span>
+<span style="display: inline-flex; align-items: center; gap: 8px; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600; color: #f5a9bc">Assistir ao próximo case<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>
+</div>
+</a>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a class="btn" href="index.html" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #e06d53; background: #331c27; color: #f7f3eb; box-shadow: 4px 4px 0 #e06d53; text-decoration: none; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Voltar para a home</a>
+<a class="btn" href="mailto:teresa.castro.alencar@gmail.com" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #e06d53; background: #f5a9bc; color: #221e1f; box-shadow: 4px 4px 0 #e06d53; text-decoration: none; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; font-size: 15px; line-height: 20px; font-weight: 600">Fale comigo<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; margin-top: 32px">
+<span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #331c27"></span>
+<span style="flex: 1 1 auto; border-top: 2px dashed #45293a"></span>
+<span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #331c27"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #c9a9b3">Teresa Alencar · Product Design</p>
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #c9a9b3">© 2026 · Todos os direitos reservados</p>
+</div>
+</div>
+</footer>
+</div>
+<script>
+(function () {
+  var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fino || calmo || !document.body.animate) return;
+  var cores = ['#f5a9bc', '#e06d53', '#a8432d', '#f5a9bc'];
+  var camada = document.createElement('div');
+  camada.setAttribute('aria-hidden', 'true');
+  camada.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';
+  document.body.appendChild(camada);
+  var NS = 'http://www.w3.org/2000/svg';
+  var ultX = -999, ultY = -999, ultT = 0, vivas = 0;
+  function estrela(x, y) {
+    if (vivas > 40) return;
+    var tam = 10 + Math.random() * 12;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', tam);
+    svg.setAttribute('height', tam);
+    svg.style.cssText = 'position:absolute;left:' + (x - tam / 2) + 'px;top:' + (y - tam / 2) + 'px;color:' + cores[(Math.random() * cores.length) | 0] + ';filter:drop-shadow(0 0 4px rgba(245,169,188,.6))';
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('fill', 'currentColor');
+    p.setAttribute('d', 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z');
+    svg.appendChild(p);
+    camada.appendChild(svg);
+    vivas++;
+    var dx = (Math.random() - 0.5) * 50, dy = 30 + Math.random() * 50, giro = (Math.random() - 0.5) * 220;
+    var a = svg.animate([
+      { transform: 'translate(0,0) scale(0.2) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(' + dx * 0.2 + 'px,' + dy * 0.1 + 'px) scale(1) rotate(' + giro * 0.3 + 'deg)', opacity: 1, offset: 0.15 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.4) rotate(' + giro + 'deg)', opacity: 0 }
+    ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    a.onfinish = function () { svg.remove(); vivas--; };
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var agora = performance.now();
+    var d = Math.hypot(e.clientX - ultX, e.clientY - ultY);
+    if (d < 28 && agora - ultT < 120) return;
+    ultX = e.clientX; ultY = e.clientY; ultT = agora;
+    estrela(e.clientX, e.clientY);
+  }, { passive: true });
+})();
+</script>
+<script>
+(function(){
+  var raiz=document.documentElement;
+  function esconder(){setTimeout(function(){raiz.classList.remove('cereja')},260)}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',esconder)}else{esconder()}
+  window.addEventListener('pageshow',function(e){if(e.persisted)raiz.classList.remove('cereja')});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.target)return;
+    var url;try{url=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+    if(url.origin!==location.origin||!/\.html$/.test(url.pathname))return;
+    if(url.pathname===location.pathname)return;
+    e.preventDefault();
+    try{sessionStorage.setItem('cereja','1')}catch(x){}
+    raiz.classList.add('cereja');
+    setTimeout(function(){location.href=url.href},300);
+  });
+})();
+</script>
+</body>
+</html>

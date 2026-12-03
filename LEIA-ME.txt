@@ -1,0 +1,27 @@
+PORTFÓLIO TERESA ALENCAR — COMO PUBLICAR
+
+Esta pasta é o site completo. Abra o index.html no navegador para ver localmente.
+
+OPÇÃO 1 — Netlify Drop (mais fácil)
+1. Acesse https://app.netlify.com/drop e crie uma conta grátis.
+2. Arraste esta pasta inteira (portfolio-site) para a página.
+3. Pronto: o Netlify gera um link. Em "Domain settings" dá para ligar um domínio seu.
+Para atualizar depois: em "Deploys", arraste a pasta de novo.
+
+OPÇÃO 2 — GitHub Pages
+1. Crie um repositório público no GitHub (ex.: portfolio).
+2. Envie todos os arquivos desta pasta (o index.html precisa ficar na raiz).
+3. Em Settings > Pages, escolha "Deploy from a branch", branch main, pasta / (root).
+4. Em alguns minutos o site fica em https://SEU-USUARIO.github.io/portfolio/
+
+ANTES DE PUBLICAR
+- Fonte Tempting: o arquivo original diz "PERSONAL USE ONLY". Para um portfólio profissional, compre/confirme a licença comercial ou peça para trocar a fonte.
+- Confirme também a licença da Realistic Nature.
+- A senha dos cases da Loft (caseteresa0900) é uma proteção visual: o conteúdo continua no arquivo HTML. Se os dados forem sigilosos, use a proteção por senha do Netlify/Vercel (planos pagos) ou não publique esses dois cases.
+
+ESTRUTURA
+index.html                      Home
+case-tarot.html                 Case Tarot do Autoconhecimento
+case-loft-onboarding.html       Case Loft · Funil de onboarding (com senha)
+case-loft-avaliacao.html        Case Loft · Avaliação no app (com senha)
+assets/img, assets/video, assets/fonts

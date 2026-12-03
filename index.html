@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teresa Alencar · Portfólio</title>
+<meta name="description" content="Portfólio de Teresa Alencar, Product Designer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap">
+<style>
+@font-face{font-family:"Realistic Nature";src:url("RealisticNature-Regular.otf");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Tempting";src:url("Tempting-Regular.otf");font-weight:400;font-style:normal;font-display:swap}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{overflow-x:clip;-webkit-font-smoothing:antialiased}
+
+body{margin:0;background:#f7f3eb;font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:#221e1f}
+a{color:#a8432d}a:hover{color:#221e1f}
+.btn{transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(2px,2px);box-shadow:none !important}
+.btn:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.card{transition:transform .2s ease}
+.card:hover{transform:rotate(0deg) translateY(-4px) !important}
+/* transições da home */
+section:not(.m-sobre),footer{overflow:clip !important}
+@keyframes hSai{to{opacity:.2;scale:.9;translate:0 -60px}}
+@keyframes hEntra{from{opacity:0;translate:0 90px}}
+@keyframes hCard{from{opacity:0;translate:0 140px}}
+@keyframes hZoom{from{opacity:0;scale:.86}}
+@keyframes hVideo{from{translate:0 -9%}to{translate:0 9%}}
+@keyframes hFoto{from{translate:0 50px}to{translate:0 -50px}}
+@media (prefers-reduced-motion: no-preference){
+@supports (animation-timeline: view()){
+#topo>div{animation:hSai linear both;animation-timeline:view();animation-range:exit 0% exit 90%;transform-origin:50% 0}
+.m-sobre>.m-col,#cases>div>div:first-child,.m-depo-in>h2,.m-depo-in>div:not([style*="grid"]),footer>div.m-auto{animation:hEntra linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+.m-ia-texto{animation:hZoom linear both;animation-timeline:view();animation-range:entry 20% cover 45%}
+.m-video{scale:1.2;animation:hVideo linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+.m-foto{animation:hFoto linear both;animation-timeline:view();animation-range:cover}
+#cases article{animation:hCard linear both;animation-timeline:view();animation-range:entry 0% entry 85%}
+#cases article:nth-child(2){animation-range:entry 12% cover 30%}
+#cases article:nth-child(3){animation-range:entry 24% cover 38%}
+.m-depo [style*="minmax(280px"]{animation:hCard linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+@media (max-width: 760px){.m-foto{animation:none !important}}
+/* fim transições da home */
+/* depoimentos flutuando */
+@keyframes flutua{0%,100%{translate:0 0;rotate:0deg}30%{translate:0 -12px;rotate:.5deg}65%{translate:0 -4px;rotate:-.4deg}}
+@media (prefers-reduced-motion: no-preference){
+.m-depo figure{animation:flutua 6.4s ease-in-out infinite}
+.m-depo figure:nth-child(2){animation-duration:7.2s;animation-delay:-2.4s}
+.m-depo figure:nth-child(3){animation-duration:6.8s;animation-delay:-4.1s}
+.m-depo figure:hover{animation-play-state:paused}
+}
+/* fim depoimentos flutuando */
+/* botões congelados */
+.gelo-btn{position:relative;isolation:isolate}
+.gelo{position:absolute;inset:-3px;border-radius:9999px;pointer-events:none;z-index:2;opacity:0;
+background:radial-gradient(circle at 18% 30%,rgba(255,255,255,.95) 0 1.4px,transparent 2px),radial-gradient(circle at 62% 22%,rgba(255,255,255,.9) 0 1px,transparent 1.6px),radial-gradient(circle at 82% 70%,rgba(255,255,255,.95) 0 1.6px,transparent 2.2px),radial-gradient(circle at 40% 78%,rgba(255,255,255,.85) 0 1px,transparent 1.6px),linear-gradient(135deg,rgba(255,255,255,.78),rgba(226,240,246,.5) 45%,rgba(255,255,255,.7));
+-webkit-backdrop-filter:blur(2px) saturate(.75);backdrop-filter:blur(2px) saturate(.75);
+box-shadow:inset 0 0 14px rgba(255,255,255,.95),inset 0 -6px 10px rgba(200,225,235,.45),0 0 0 2px rgba(240,248,252,.9)}
+.gelo-cristal{position:absolute;width:18px;height:18px;z-index:3;pointer-events:none;opacity:0;scale:0;filter:drop-shadow(0 0 2px rgba(34,30,31,.55))}
+.gc1{top:-9px;left:12%}.gc2{top:-11px;right:16%;width:14px;height:14px}.gc3{bottom:-10px;left:38%;width:15px;height:15px}.gc4{top:32%;right:-9px;width:13px;height:13px}.gc5{top:18%;left:-8px;width:12px;height:12px}
+@keyframes geloCresce{0%{opacity:0}100%{opacity:.8}}
+@keyframes cristal{0%{opacity:0;scale:0;rotate:-40deg}100%{opacity:1;scale:1;rotate:0deg}}
+.congelando .gelo{animation:geloCresce 7s cubic-bezier(.4,0,.6,1) .8s forwards}
+.congelando .gelo-cristal{animation:cristal .9s cubic-bezier(.3,1.6,.5,1) forwards}
+.congelando .gc1{animation-delay:2s}.congelando .gc2{animation-delay:3.4s}.congelando .gc3{animation-delay:4.6s}.congelando .gc4{animation-delay:5.8s}.congelando .gc5{animation-delay:6.8s}
+.derretido .gelo-cristal,.derretido .gelo{animation:none}
+.recongela .gelo{animation-duration:3.5s;animation-delay:.3s}
+.recongela .gc1{animation-delay:.8s}.recongela .gc2{animation-delay:1.4s}.recongela .gc3{animation-delay:2s}.recongela .gc4{animation-delay:2.6s}.recongela .gc5{animation-delay:3.1s}
+/* fim botões congelados */
+/* versão mobile */
+body{overflow-x:clip}
+.m-sobre{height:auto !important;overflow:visible !important}
+.m-sobre>.m-col{height:auto !important;padding-bottom:72px !important}
+.m-sobre>.bolinha{bottom:0 !important;transform:translateY(50%);z-index:5 !important}
+@media (max-width: 1100px){.m-cerejas{position:absolute !important;left:-28px !important;top:-36px !important;width:120px !important;transform:rotate(-21deg) !important}}
+.m-head,.m-col{max-width:min(1160px,calc(100% - 48px)) !important}
+.m-depo-in{max-width:min(1160px,100%) !important}
+@keyframes setaPulo{0%,100%{transform:translateY(-4px)}50%{transform:translateY(5px)}}
+@media (prefers-reduced-motion: no-preference){.bolinha .seta{animation:setaPulo 1.6s ease-in-out infinite}}
+.m-faixa{max-width:none !important;flex-wrap:nowrap !important;justify-content:flex-start !important;overflow:hidden !important;white-space:nowrap !important;padding:12px 0 !important}
+@keyframes faixaCorre{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media (prefers-reduced-motion: no-preference){.faixa-trilho{animation:faixaCorre 45s linear infinite}}
+.m-ia{display:flex !important;justify-content:center !important;align-items:flex-start !important}
+.m-video{width:100% !important;height:100% !important;left:0 !important;top:0 !important;object-fit:cover !important}
+.m-ia-texto{position:relative !important;left:auto !important;top:auto !important;width:min(856px,calc(100% - 48px)) !important;height:auto !important;flex:none !important}
+.m-ia-texto>div:first-child{display:none !important}
+.m-ia-texto>div{flex:1 1 auto !important;min-width:0 !important}
+.m-ia-texto [data-dc-group]{flex-wrap:wrap !important;justify-content:center !important;gap:0 24px !important}
+.m-ia-texto h2{width:auto !important;height:auto !important;white-space:nowrap !important}
+.m-ia>.m-esconde{display:none !important}
+.m-ia-texto h2:first-child{font-size:clamp(48px,6vw,87px) !important}
+.m-ia-texto h2:last-child{font-size:clamp(44px,5.4vw,78px) !important}
+@media (max-width: 760px){
+.m-esconde{display:none !important}
+.m-head{width:auto !important;gap:12px !important;flex-wrap:wrap !important;justify-content:center !important;padding:14px 20px !important}
+.m-head nav a{padding:10px 16px !important}
+.m-logo{width:112px !important;height:auto !important}
+section>div,footer>div,header>div{max-width:100% !important}
+#topo>div{padding:48px 20px 64px !important;gap:32px !important}
+#topo>div>div:first-child>div{min-height:420px !important;padding:40px 20px 72px !important}
+.m-ficha{grid-template-columns:1fr !important;width:auto !important;flex-basis:auto !important}
+.m-sec{height:auto !important;min-height:0 !important}
+.m-auto{height:auto !important;width:auto !important}
+.m-col{width:auto !important;height:auto !important;flex-direction:column !important;align-items:stretch !important;gap:40px !important;padding:72px 20px 80px !important}
+.m-col [data-dc-group]{width:100% !important;justify-content:center !important;gap:0 !important}
+.m-foto{flex:none !important;height:auto !important;width:100% !important;max-width:320px !important;margin:0 auto !important}
+.m-ia{min-height:560px !important;display:flex !important;align-items:center !important}
+.m-video{width:100% !important;height:100% !important;left:0 !important;top:0 !important;object-fit:cover !important}
+.m-ia-texto{position:relative !important;left:auto !important;top:auto !important;width:100% !important;box-sizing:border-box !important;height:auto !important;padding:96px 20px !important}
+.m-ia-texto>div:first-child{display:none !important}
+.m-ia-texto>div{flex:1 1 auto !important;min-width:0 !important}
+.m-ia-texto [data-dc-group]{flex-wrap:wrap !important;justify-content:center !important;gap:0 12px !important}
+.m-ia-texto h2:first-child,.m-ia-texto h2:last-child{font-size:40px !important}
+#cases>div{padding:72px 20px 88px !important;gap:40px !important}
+.m-depo-in{width:auto !important;height:auto !important;padding:88px 20px 72px !important}
+.m-depo-in>div{max-width:100% !important}
+.m-depo-h2{width:auto !important;height:auto !important;font-size:64px !important}
+.m-depo figure{width:auto !important;height:auto !important}
+.m-depo [style*="minmax(280px"]{grid-template-columns:1fr !important;gap:32px !important;padding:16px 0 0 !important}
+footer>div.m-auto{padding:88px 20px 40px !important}
+}
+/* fim versão mobile */
+</style>
+<link rel="preload" as="image" href="cereja-loading.webp">
+<style>
+html::before{content:"";position:fixed;inset:0;z-index:10000;background:#f7f3eb;opacity:0;pointer-events:none;transition:opacity .18s ease}
+html::after{content:"";position:fixed;left:50%;top:50%;width:86px;height:101px;margin:-50px 0 0 -43px;filter:drop-shadow(0 6px 8px rgba(34,30,31,.25));z-index:10001;background:url("cereja-loading.webp") center/contain no-repeat;opacity:0;pointer-events:none;transition:opacity .18s ease;transform-origin:50% 2%}
+html.cereja::before,html.cereja::after{opacity:1;pointer-events:auto}
+@keyframes cerejaBalanca{0%{transform:rotate(-16deg) translateY(0)}50%{transform:rotate(0deg) translateY(-8px)}100%{transform:rotate(16deg) translateY(0)}}
+@media (prefers-reduced-motion: no-preference){html.cereja::after{animation:cerejaBalanca .55s ease-in-out infinite alternate}}
+</style>
+<script>try{if(sessionStorage.getItem('cereja')==='1'){document.documentElement.classList.add('cereja');sessionStorage.removeItem('cereja')}}catch(e){}</script>
+</head>
+<body>
+<div style="width: 100%; min-height: 100vh; background: #f7f3eb; color: #221e1f; font-family: &quot;Plus Jakarta Sans&quot;, system-ui, sans-serif; position: relative">
+
+<!-- FAIXA · Floresta -->
+<div data-theme="floresta" style="position: relative; overflow: hidden; background: #18261f; color: #f7f3eb; border-bottom: 2px solid #221e1f">
+<div class="m-faixa" style="max-width: 1160px; margin: 0 auto; padding: 12px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 20px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase">
+<div class="faixa-trilho" style="display: flex; flex: none; width: max-content">
+<div class="faixa-grupo" style="display: flex; flex: none; align-items: center; gap: 20px; padding-right: 20px"><span>IA ENTHUSIAST</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+
+<span>Product Design · UX Research</span>
+
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<span>CARTOMANTE</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>IA ENTHUSIAST</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>Product Design · UX Research</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<div class="faixa-grupo" aria-hidden="true" style="display: flex; flex: none; align-items: center; gap: 20px; padding-right: 20px"><span>IA ENTHUSIAST</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+
+<span>Product Design · UX Research</span>
+
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<span>CARTOMANTE</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>IA ENTHUSIAST</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>Product Design · UX Research</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<div class="faixa-grupo" aria-hidden="true" style="display: flex; flex: none; align-items: center; gap: 20px; padding-right: 20px"><span>IA ENTHUSIAST</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+
+<span>Product Design · UX Research</span>
+
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<span>CARTOMANTE</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>IA ENTHUSIAST</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>Product Design · UX Research</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<div class="faixa-grupo" aria-hidden="true" style="display: flex; flex: none; align-items: center; gap: 20px; padding-right: 20px"><span>IA ENTHUSIAST</span>
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+
+<span>Product Design · UX Research</span>
+
+<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<span>CARTOMANTE</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>IA ENTHUSIAST</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><span>Product Design · UX Research</span><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+</div>
+</div>
+</div>
+
+<!-- CABEÇALHO · superfície -->
+<header style="background: #fffdf8; border-bottom: 2px solid #221e1f">
+<div class="m-head" style="max-width: 1160px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; gap: 200px; flex-wrap: nowrap; grid-template-columns: repeat(1, minmax(0, 1fr)); grid-template-rows: repeat(1, minmax(0, 1fr)); flex-direction: row; width: 1017px; justify-content: flex-end">
+<a href="#topo" style="text-decoration: none; color: #221e1f; display: flex; flex-direction: column; gap: 2px"><span style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 28px; line-height: 1; font-style: italic"><br></span></a>
+<img class="m-logo" src="logo-teresa-alencar.png" alt="Pasted image" width="233" height="141" style="width: 165px; height: 100px"><nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<a class="btn" href="#cases" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 12px 22px; border-radius: 9999px; border: 2px solid #a8432d; background: #fffdf8; color: #221e1f; box-shadow: 4px 4px 0 #221e1f; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">Cases</a>
+<a class="btn" href="mailto:teresa.castro.alencar@gmail.com" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9999px; border: 2px solid #a8432d; color: var(--coral-escuro, #a8432d); box-shadow: 4px 4px 0 #221e1f; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600; background-color: var(--rosa, #f5a9bc); border-color: var(--coral, #e06d53); opacity: 1">Fale comigo</a>
+</nav>
+</div>
+</header>
+
+<!-- HERO · Floresta -->
+
+
+<!-- SOBRE · Creme -->
+<section id="topo" data-theme="floresta" style="position: relative; overflow: hidden; background: #18261f; color: #f7f3eb; border-bottom: 2px solid #221e1f">
+<video class="hero-video" src="hero.mp4" poster="hero-poster.jpg" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none"></video>
+<span class="hero-veu" aria-hidden="true" style="position: absolute; inset: 0; pointer-events: none; background: rgba(24, 38, 31, 0.42)"></span>
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.18; mix-blend-mode: overlay"><filter id="graoHero"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoHero)" style="opacity: 1" stroke="var(--rosa, #f5a9bc)"></rect></svg>
+<div style="position: relative; max-width: 1160px; margin: 0 auto; padding: 72px 24px 88px; display: flex; flex-direction: column; gap: 40px">
+
+<!-- Película -->
+<div style="border-radius: 0; padding: 0 0; display: flex; flex-direction: column; background-color: transparent; background-image: none">
+
+<div style="position: relative; aspect-ratio: 21 / 9; min-height: 440px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; padding: 48px 32px 72px; box-sizing: border-box; text-align: center; overflow: hidden; background-color: transparent; background-image: none">
+<svg aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" style="position: absolute; left: 8%; top: 18%; color: var(--creme, #f7f3eb)"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<svg aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" style="position: absolute; left: 13%; top: 34%; color: #e06d53"><path fill="none" stroke-width="1.5" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" style="stroke: var(--creme, #f7f3eb)"></path></svg>
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="position: absolute; right: 9%; bottom: 26%; color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--creme, #f7f3eb)">PORTIFOLIO</p>
+<h1 style="margin: 0; max-width: 1000px; font-family: &quot;Playfair Display&quot;, Georgia, serif; font-weight: 400; font-size: clamp(44px, 6.6vw, 96px); line-height: 0.95; letter-spacing: -0.96px; color: var(--creme, #f7f3eb); text-shadow: 0px 0px 18px #f5a9bc73, 0px 1px 3px #c44b2633; font-style: normal; position: relative; text-align: center"><span style="font-family: &quot;Tempting&quot;, &quot;Pinyon Script&quot;, cursive; font-size: 1.05em; line-height: 0.9; font-weight: 400; letter-spacing: 1.68px; font-style: normal; text-shadow: 0px 1px 4px #c44b26cc">Design</span> com a<br>cereja no <span style="font-family: &quot;Tempting&quot;, &quot;Pinyon Script&quot;, cursive; font-size: 1.05em; line-height: 0.9; font-weight: 400; letter-spacing: 1.68px; font-style: normal; text-shadow: 0px 1px 4px #c44b26cc">Topo</span></h1>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 30px; color: #f7f3eb">Product Designer focada em melhorar experiências com pesquisa cuidadosa e soluções criativas.</p>
+<p style="position: absolute; left: 0; right: 0; bottom: 24px; margin: 0; padding: 0 24px; font-family: &quot;Barlow Condensed&quot;, &quot;Arial Narrow&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--creme, #f7f3eb)">Pesquisa · UX Design · Gamificação · Conversão</p>
+</div>
+
+</div>
+
+<!-- Ficha técnica + chamadas -->
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px">
+<dl class="m-ficha" style="margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 40px; flex: 1 1 520px; width: 489px">
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: var(--creme, #f7f3eb)">Professora</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ameixa, #24131b)">EM PRODUCT DISCOVERY</dd></div>
+
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 1px solid #33473c; padding-top: 12px"><dt style="font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 17px; line-height: 20px; color: var(--creme, #f7f3eb)">Especialista</dt><dd style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ameixa, #24131b)">EM DESIGN DE INTERAÇÃO</dd></div>
+
+</dl>
+<div style="display: flex; flex-wrap: wrap; gap: 16px">
+<a class="btn" href="#cases" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #e06d53; background: #f5a9bc; color: #221e1f; box-shadow: 4px 4px 0 #e06d53; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">Ver meus trabalhos
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+
+</div>
+</div>
+</div>
+</section><section class="m-sobre m-sec" data-theme="creme" style="position: relative; overflow: hidden; background: #f7f3eb; height: 764px">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoSobre"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoSobre)"></rect></svg>
+<div class="m-col" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 112px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px; justify-content: center; height: 483px; width: 1361px">
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 64px; justify-content: center; align-items: center"><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 64px; justify-content: normal; align-items: center; padding-right: 0px; padding-left: 0px"><div class="m-foto" style="flex: 0 0 334px; width: 334px; position: relative; height: 417px">
+<div style="aspect-ratio: 4 / 5; background: url(&quot;foto-teresa.png&quot;) center / cover no-repeat; border: 2px dashed #a8432d; border-radius: 12px; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; text-align: center; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650; width: 100%"></div><img class="m-cerejas" src="cerejas.png" alt="cerejas" width="234" height="234" style="width: 234px; height: auto; transform: translate(-117px, -134px) rotate(-21deg)">
+
+</div></div></div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; max-width: 620px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: #a8432d">Capítulo 01 · Sobre</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(36px, 4vw, 52px); line-height: 1.08; color: #221e1f; text-shadow: 2px 2px 0 #d96b52">Oi, eu sou&nbsp;<em style="font-style: normal; color: rgb(168, 67, 45); text-shadow: rgb(245, 169, 188) 2px 2px 0px">Teresa</em></h2>
+<p style="margin: 0; font-size: 18px; line-height: 30px">Sou Product Designer e foco em melhorar a experiência das pessoas com pesquisa cuidadosa e soluções criativas.</p>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #5e5650">Cada projeto começa entendendo quem usa o produto. Depois vêm os testes, os ajustes e aquele toque que faz a experiência ficar na memória.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Boticário</span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Zé deliverY</span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">AMBEV</span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">LOFT</span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase"><span style="letter-spacing: 2.4px">CESAR</span></span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase"><span style="letter-spacing: 2.4px">mesa</span></span><span style="padding: 6px 12px; border: 1px solid rgb(34, 30, 31); border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase"><span style="letter-spacing: 2.4px">incognia</span></span></div>
+</div>
+<svg class="m-esconde" aria-hidden="true" width="64" height="64" viewBox="0 0 24 24" style="position: absolute; left: 1091px; top: 81px; color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<div class="bolinha" aria-hidden="true" style="box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 50px; height: 50px; background-color: var(--rosa, #f5a9bc); border-radius: 50%; position: absolute; left: calc(50% - 25px); bottom: 48px; z-index: 2"><svg class="seta" aria-hidden="true" width="8" height="26" viewBox="0 0 8 26" preserveAspectRatio="none" style="width: 8px; height: 26px; overflow: visible; fill: none; stroke: var(--creme, #f7f3eb); stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-open-m5y15w" orient="auto" markerWidth="5" markerHeight="5" refX="4" refY="2" overflow="visible"><path d="M0.196 -0.16 L4.196 1.54 A0.5 0.5 0 0 1 4.196 2.46 L0.196 4.16 A0.5 0.5 0 0 1 -0.196 3.24 L2.722 2 L-0.196 0.76 A0.5 0.5 0 0 1 0.196 -0.16 Z" fill="var(--creme, #f7f3eb)" stroke="none" style="stroke: none; fill: var(--creme, #f7f3eb); fill: context-stroke"></path></marker></defs><path d="M 4 0.15 L 4 25.85" marker-end="url(#dc-arrow-head-open-m5y15w)"></path></svg></div>
+</section><section class="m-sec m-ia" data-theme="creme" style="position: relative; overflow: hidden; background: url(&quot;nuvens.webp&quot;) center / cover no-repeat; min-height: 779px; height: 252px">
+<svg class="onda-defs" aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden"><filter id="onda-1" x="-8%" y="-50%" width="116%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="1" seed="7" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="onda-2" x="-8%" y="-50%" width="116%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="1" seed="14" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="onda-3" x="-8%" y="-50%" width="116%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="1" seed="21" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter><filter id="onda-4" x="-8%" y="-50%" width="116%" height="200%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="1" seed="28" result="ruido"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="ruido" scale="0" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></svg>
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoSobre"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoSobre)"></rect></svg><div data-dc-group="" style="box-sizing: border-box; display: block; flex-direction: row; gap: normal; justify-content: normal; align-items: normal; position: absolute; left: 268px; top: 0px"><svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 781px; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoSobre"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoSobre)"></rect></svg><section data-theme="creme" style="position: relative; overflow: hidden; background: #f7f3eb; border-bottom: 2px solid #221e1f; height: 779px; display: grid; max-width: none; max-height: none; flex-grow: 0; flex-shrink: 0; flex-basis: auto; position: absolute; left: -268px; top: -0.14px; margin: 0px; box-sizing: border-box; width: 1440px; flex-direction: column; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr))">
+
+
+</section></div>
+<video class="m-video" src="ia-barco.mp4" poster="ia-barco-poster.jpg" aria-label="gemini_generated_video_15c9e7e9" preload="auto" loop="loop" muted="muted" playsinline="playsinline" width="1200" height="675" style="width: 1440px; height: 810px; position: absolute; left: 0px; top: 0px; box-sizing: border-box; max-width: none; max-height: none; min-width: 0; min-height: 0"></video><div class="m-esconde" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 112px 24px; display: grid; flex-wrap: wrap; align-items: center; gap: 48px; width: 1547px; justify-content: flex-start; padding-right: 0px; padding-top: 50px; padding-left: 0px; padding-bottom: 96px">
+<div style="flex: 0 1 380px; position: relative"></div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; max-width: 620px; align-items: center">
+
+
+
+
+
+</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding: 16px 8px 8px">
+
+
+
+</div>
+</div>
+<div class="m-ia-texto" style="position: absolute; max-width: 1160px; margin: 0px; padding: 112px 24px; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0px; height: 555px; width: 856px; justify-content: center; flex-direction: row; left: 268px; top: 0px">
+<div style="flex: 0 1 380px; position: relative"></div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; max-width: 620px; align-items: center">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--creme, #f7f3eb); text-align: center">IA + DESIGN</p><div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 24px; justify-content: normal; align-items: center"><h2 style="margin: 0; font-family: &quot;Tempting&quot;, &quot;Pinyon Script&quot;, cursive; font-weight: 400; font-size: 87px; line-height: 1; color: var(--creme, #f7f3eb); text-shadow: 2px 2px 0 #d96b52; letter-spacing: 1.12px; font-style: normal; text-align: center">Criatividade</h2><h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 78px; line-height: 1; color: var(--rosa, #f5a9bc); text-shadow: 2px 2px 0 #d96b52; letter-spacing: 1.12px; font-style: normal; text-align: center; width: 232px">com IA</h2></div>
+
+<p style="margin: 0; font-size: 18px; line-height: 30px; text-align: center; color: var(--creme, #f7f3eb)">Utilizando o melhor da IA para potencializar o conhecimento de Design e pensar soluções fluidas</p>
+
+
+</div>
+</div></section><section class="m-sec" id="cases" style="position: relative; overflow: hidden; background: #f5a9bc; color: #221e1f; height: 957px">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoCases"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoCases)"></rect></svg>
+<div class="m-auto" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 112px 24px 120px; display: flex; flex-direction: column; gap: 56px; height: 871px; justify-content: flex-start">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase">Capítulo 02 · Em cartaz</p>
+<h2 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(36px, 4.4vw, 64px); line-height: 1; letter-spacing: -0.01em; color: #221e1f">Conheça meu <em style="font-style: normal; color: #a8432d">trabalho</em></h2>
+</div>
+
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px">
+
+<article class="card" style="position: relative; display: flex; flex-direction: column; gap: 20px; padding: 20px 20px 24px; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-1.2deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Sessão 01</span>
+<img src="tarot-no-ar.png" alt="Tarot do Autoconhecimento: anúncio de lançamento" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; box-sizing: border-box; background: #f3effb; border: 2px dashed #a8432d; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">UX Design</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Autoconhecimento</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Gamificação</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Tarot do <em style="font-style: normal; color: #a8432d">Autoconhecimento</em></h3>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #5e5650">Uma experiência digital gamificada, feita para a autorreflexão.</p>
+</div>
+<a class="btn" href="case-tarot.html" style="align-self: flex-start; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9999px; border: 2px solid #a8432d; background: #a8432d; color: #f7f3eb; box-shadow: 4px 4px 0 #221e1f; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">Ver case
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</article>
+
+<article class="card" style="position: relative; display: flex; flex-direction: column; gap: 20px; padding: 20px 20px 24px; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.8deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Sessão 02</span>
+<img src="loft-onboarding-capa.png" alt="Capa do case Loft: Melhorias no Onboarding" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; border: 2px dashed #a8432d; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">UX Design</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Otimização</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Conversão</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Loft · Funil de <em style="font-style: normal; color: #a8432d">onboarding</em></h3>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #5e5650">Mais contas criadas e leads de melhor qualidade com refinamentos de UX.</p>
+</div>
+<a class="btn" href="case-loft-onboarding.html" style="align-self: flex-start; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9999px; border: 2px solid #a8432d; background: #fffdf8; color: #221e1f; box-shadow: 4px 4px 0 #221e1f; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Ver com senha</a>
+</article>
+
+<article class="card" style="position: relative; display: flex; flex-direction: column; gap: 20px; padding: 20px 20px 24px; background: #fffdf8; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.6deg)">
+<span style="position: absolute; top: -16px; left: 24px; z-index: 1; padding: 6px 14px; border-radius: 9999px; border: 2px solid #a8432d; background: #18261f; color: #f5a9bc; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Sessão 03</span>
+<img src="loft-avaliacao-capa.png" alt="Capa do case Loft Avaliação no app: tela do app da Loft" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; box-sizing: border-box; border: 2px dashed #a8432d; border-radius: 12px">
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">UX Design</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Feedback</span>
+<span style="padding: 4px 10px; border: 1px solid #221e1f; border-radius: 2px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase">Avaliação no app</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; flex-grow: 1">
+<h3 style="margin: 0; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.15">Loft · Avaliação <em style="font-style: normal; color: #a8432d">no app</em></h3>
+<p style="margin: 0; font-size: 16px; line-height: 26px; color: #5e5650">Uma medição de NPS melhor e um acompanhamento mais fiel do sentimento das pessoas usuárias.</p>
+</div>
+<a class="btn" href="case-loft-avaliacao.html" style="align-self: flex-start; min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 9999px; border: 2px solid #a8432d; background: #fffdf8; color: #221e1f; box-shadow: 4px 4px 0 #221e1f; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>Ver com senha</a>
+</article>
+
+</div>
+</div>
+</section><section class="m-sec m-depo" data-theme="creme" style="position: relative; overflow: hidden; background: url(&quot;nuvens.webp&quot;) center / cover no-repeat; min-height: 779px; height: 1049px">
+<svg aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply"><filter id="graoSobre"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"></feTurbulence><feColorMatrix type="saturate" values="0"></feColorMatrix></filter><rect width="100%" height="100%" filter="url(#graoSobre)"></rect></svg>
+<div class="m-depo-in" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 112px 24px; display: block; flex-wrap: wrap; align-items: center; gap: 48px; width: 1547px; justify-content: flex-start; padding-right: 0px; padding-top: 180px; padding-left: 0px; padding-bottom: 96px; height: 634px">
+<h2 class="m-depo-h2" style="margin: 0; font-family: &quot;Tempting&quot;, &quot;Pinyon Script&quot;, cursive; font-weight: 400; font-size: 87px; line-height: 1; color: var(--rosa, #f5a9bc); text-shadow: 2px 2px 0 #d96b52; letter-spacing: 1.12px; font-style: normal; text-align: left; width: 740px; height: 102px">Depoimentos</h2><div style="flex: 0 1 380px; position: relative"></div>
+<div style="flex: 1 1 480px; display: flex; flex-direction: column; gap: 24px; max-width: 620px; align-items: center">
+<div data-dc-group="" style="box-sizing: border-box; display: flex; flex-direction: row; gap: 24px; justify-content: normal; align-items: center"></div>
+
+<p class="m-auto" style="margin: 0; font-size: 18px; line-height: 30px; text-align: left; width: 566px; height: 45px">Como é trabalhar comigo?</p>
+
+
+</div><div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; padding: 16px 8px 8px">
+<figure class="card" style="position: relative; margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 24px; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-1.2deg); box-sizing: border-box; width: 342px; height: 363px">
+
+<div aria-hidden="true" style="display: flex; gap: 4px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<blockquote style="margin: 0; flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 64px; line-height: 0.6; color: #a8432d; height: 32px">“</span>
+<p style="margin: 0; font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.35">Terê é uma pessoa verdadeiramente excepcional, um ativo muito valioso para qualquer projeto ou organização. Muito obrigado por tanto.</p>
+</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #d9cfc2">
+
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">Lucas Cordeiro</span>
+<span style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650">Head de Design · Monte Bravo</span>
+</span>
+</figcaption>
+</figure>
+<figure class="card" style="position: relative; margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 24px; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(0.8deg); box-sizing: border-box; width: 342px; height: 394px">
+
+<div aria-hidden="true" style="display: flex; gap: 4px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<blockquote style="margin: 0; flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 64px; line-height: 0.6; color: #a8432d; height: 32px">“</span>
+<p style="margin: 0; font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.35">A Tere é uma profissional incrível, com habilidades técnicas aguçadas em todas as etapas do processo de Design que agregaram muito em todos os projetos que trabalhamos juntas.</p>
+</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #d9cfc2">
+
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">Gabriela Brito</span>
+<span style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650">Senior Product Designer · Itaú</span>
+</span>
+</figcaption>
+</figure>
+<figure class="card" style="position: relative; margin: 0; display: flex; flex-direction: column; gap: 20px; padding: 32px 24px 24px; background: #fffdf8; color: #221e1f; border: 2px solid #a8432d; border-radius: 18px; box-shadow: 6px 6px 0 #a8432d; transform: rotate(-0.6deg); box-sizing: border-box; width: 342px; height: 462px">
+
+<div aria-hidden="true" style="display: flex; gap: 4px"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" style="color: #a8432d"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg></div>
+<blockquote style="margin: 0; flex-grow: 1; display: flex; flex-direction: column; gap: 4px">
+<span aria-hidden="true" style="font-family: &quot;Playfair Display&quot;, Georgia, serif; font-size: 64px; line-height: 0.6; color: #a8432d; height: 32px">“</span>
+<p style="margin: 0; font-family: &quot;Instrument Serif&quot;, Georgia, serif; font-style: italic; font-size: 22px; line-height: 1.35">Com uma de suas soluções, conseguimos subir a nota do aplicativo nas lojas de app. Isso foi sensacional!<br>Além de tudo isso, ela é uma pessoa maravilhosa, profissional dedicada e proativa, tem muita empatia e se adapta onde estiver.</p>
+</blockquote>
+<figcaption style="display: flex; align-items: center; gap: 12px; padding-top: 16px; border-top: 1px solid #d9cfc2">
+
+<span style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 16px; line-height: 22px; font-weight: 600">Clóves Cardoso</span>
+<span style="font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: #5e5650">Staff Product Designer · QuintoAndar</span>
+</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</section><footer class="m-sec" data-theme="ameixa" style="position: relative; overflow: hidden; color: #f7f3eb; height: 848px; background-color: #F7F3EB00; background-image: none; opacity: 1">
+<video class="m-video" src="rodape.mp4" poster="rodape-poster.jpg" aria-label="gemini_generated_video_dd0c48f3" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" width="1200" height="675" style="width: 1497px; height: 843px; position: absolute; left: -28px; top: 0px; margin: 0px"></video><div class="m-auto" style="position: relative; max-width: 1160px; margin: 0 auto; padding: 112px 24px 48px; display: flex; flex-direction: column; align-items: center; gap: 32px; text-align: center; height: 683px; justify-content: center">
+<svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24" style="color: #f5a9bc"><path fill="currentColor" d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z"></path></svg>
+<p style="margin: 0; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--ameixa, #24131b)">Próxima sessão</p>
+<h2 style="margin: 0; max-width: 820px; font-family: &quot;Realistic Nature&quot;, Georgia, serif; font-weight: 400; font-size: clamp(40px, 5.2vw, 76px); line-height: 1; letter-spacing: -0.01em; color: var(--creme, #f7f3eb); text-shadow: 0px 0px 18px #f5a9bc73, 0px 1px 9px #4c0000a3">Vamos criar algo <em style="font-style: normal; color: #e06d53">juntos</em>?</h2>
+<p style="margin: 0; max-width: 560px; font-size: 18px; line-height: 30px; color: var(--carvao, #221e1f)">Tem um projeto em mente ou só quer conversar sobre design? Estou sempre aberta a novas oportunidades e ideias criativas.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 16px">
+<a class="btn gelo-btn" href="mailto:teresa.castro.alencar@gmail.com" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 9999px; border: 2px solid #e06d53; background: #f5a9bc; color: #221e1f; box-shadow: 4px 4px 0 #e06d53; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg>Fale comigo<span class="gelo" aria-hidden="true"></span><span class="gelo-cristal gc1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc2" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc3" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc4" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc5" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span></a>
+<a class="btn gelo-btn" href="https://www.linkedin.com/in/teresacalencar/" style="min-height: 44px; box-sizing: border-box; display: inline-flex; align-items: center; padding: 12px 24px; border-radius: 9999px; border: 2px solid #e06d53; background: #331c27; color: #f7f3eb; box-shadow: 4px 4px 0 #e06d53; text-decoration: none; font-size: 15px; line-height: 20px; font-weight: 600">LinkedIn<span class="gelo" aria-hidden="true"></span><span class="gelo-cristal gc1" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc2" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc3" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc4" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span><span class="gelo-cristal gc5" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5.5l-2.2-2.2M12 5.5l2.2-2.2M12 18.5l-2.2 2.2M12 18.5l2.2 2.2"></path></svg></span></a>
+
+</div>
+
+<!-- Picote de ingresso -->
+<div aria-hidden="true" style="width: 100%; margin-top: 56px; display: flex; align-items: center; gap: 0">
+<span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #331c27"></span>
+<span style="flex: 1 1 auto; border-top: 2px dashed #45293a"></span>
+<span style="flex: 0 0 24px; height: 24px; border-radius: 50%; background: #331c27"></span>
+</div>
+
+<div style="width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; font-family: &quot;Barlow Condensed&quot;, sans-serif; font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--carvao, #221e1f)"><span>Teresa Alencar · Product Design</span><span><br></span><span>© 2026 · Todos os direitos reservados</span></div>
+</div>
+
+</footer>
+
+<!-- PROJETOS · Rosa -->
+
+
+<!-- RODAPÉ · Ameixa -->
+
+
+</div>
+<script>
+function iniciarOnda(doc, win) {
+  var sec = doc.querySelector('.m-ia');
+  if (!sec || sec.getAttribute('data-onda') === 'on') return null;
+  var video = sec.querySelector('video');
+  var bloco = sec.querySelector('.m-ia-texto');
+  if (!video || !bloco) return null;
+  sec.setAttribute('data-onda', 'on');
+  var reduz = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var alvos = Array.prototype.slice.call(bloco.querySelectorAll('p, h2')).slice(0, 4);
+  var filtros = alvos.map(function (el, i) {
+    var f = doc.getElementById('onda-' + (i + 1));
+    return f ? { el: el, turb: f.querySelector('feTurbulence'), disp: f.querySelector('feDisplacementMap'), id: 'onda-' + (i + 1), ativo: false } : null;
+  }).filter(Boolean);
+  var ENTRA = 4, SAI = 7, ALCANCE = 280, FORCA = 30;
+  var visivel = true, raf = 0;
+  var comecou = false;
+  try { video.removeAttribute('autoplay'); video.pause(); video.currentTime = 0; } catch (e) {}
+  function tocar() {
+    if (!comecou) { comecou = true; try { video.currentTime = 0; } catch (e) {} }
+    var pr = video.play(); if (pr && pr.catch) pr.catch(function () {});
+  }
+  if ('IntersectionObserver' in win) {
+    new win.IntersectionObserver(function (es) {
+      visivel = es[0].isIntersecting;
+      if (es[0].intersectionRatio >= 0.5) tocar();
+      else if (!es[0].isIntersecting && comecou) video.pause();
+    }, { threshold: [0, 0.5] }).observe(sec);
+  } else { tocar(); }
+  function quadro() {
+    raf = win.requestAnimationFrame(quadro);
+    if (!visivel || reduz) return;
+    var t = video.currentTime || 0;
+    var p = (t - ENTRA) / (SAI - ENTRA);
+    var envelope = p < -0.15 || p > 1.15 ? 0 : Math.max(0, Math.min(1, Math.min(p + 0.15, 1.15 - p) / 0.3));
+    var caixa = bloco.getBoundingClientRect();
+    var barcoX = caixa.right - p * caixa.width;
+    filtros.forEach(function (f, i) {
+      var r = f.el.getBoundingClientRect();
+      var d = barcoX < r.left ? r.left - barcoX : barcoX > r.right ? barcoX - r.right : 0;
+      var forca = envelope * Math.max(0, 1 - d / ALCANCE);
+      if (forca < 0.02) {
+        if (f.ativo) { f.el.style.filter = ''; f.ativo = false; }
+        return;
+      }
+      if (!f.ativo) { f.el.style.filter = 'url(#' + f.id + ')'; f.ativo = true; }
+      f.disp.setAttribute('scale', (forca * FORCA).toFixed(2));
+      f.turb.setAttribute('baseFrequency', '0.008 ' + (0.05 + 0.015 * Math.sin(t * 4 + i)).toFixed(4));
+    });
+  }
+  raf = win.requestAnimationFrame(quadro);
+  return function () { win.cancelAnimationFrame(raf); sec.removeAttribute('data-onda'); filtros.forEach(function (f) { f.el.style.filter = ''; }); };
+}
+function iniciarGelo(doc, win) {
+  var botoes = Array.prototype.slice.call(doc.querySelectorAll('.gelo-btn'));
+  if (!botoes.length || botoes[0].getAttribute('data-gelo') === 'on') return null;
+  var calmo = win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  botoes.forEach(function (b) { b.setAttribute('data-gelo', 'on'); });
+  if (calmo) return function () {};
+  var rodape = botoes[0].closest('footer') || botoes[0].parentElement;
+  var obs = null;
+  function congelar() { botoes.forEach(function (b) { if (!b.classList.contains('derretido')) b.classList.add('congelando'); }); }
+  if ('IntersectionObserver' in win) {
+    obs = new win.IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { congelar(); obs.disconnect(); }
+    }, { threshold: 0.35 });
+    obs.observe(rodape);
+  } else { congelar(); }
+  function derreter(e) {
+    var b = e.currentTarget;
+    if (b.classList.contains('derretido')) return;
+    var gelo = b.querySelector('.gelo');
+    var nivel = gelo ? parseFloat(win.getComputedStyle(gelo).opacity) || 0 : 0;
+    if (gelo) {
+      gelo.style.opacity = nivel;
+      gelo.style.animation = 'none';
+      void gelo.offsetWidth;
+      gelo.style.transition = 'opacity .7s ease, filter .7s ease, transform .7s ease';
+      gelo.style.opacity = '0';
+      gelo.style.filter = 'blur(8px)';
+      gelo.style.transform = 'translateY(6px)';
+    }
+    Array.prototype.forEach.call(b.querySelectorAll('.gelo-cristal'), function (c, i) {
+      var s = win.getComputedStyle(c);
+      c.style.opacity = s.opacity; c.style.scale = s.scale; c.style.animation = 'none';
+      void c.offsetWidth;
+      c.style.transition = 'opacity .6s ease ' + (i * 0.06) + 's, translate .6s ease ' + (i * 0.06) + 's, scale .6s ease ' + (i * 0.06) + 's';
+      c.style.opacity = '0'; c.style.translate = '0 18px'; c.style.scale = '0.4';
+    });
+    b.classList.remove('congelando', 'recongela');
+    b.classList.add('derretido');
+  }
+  function recongelar(e) {
+    var b = e.currentTarget;
+    if (!b.classList.contains('derretido')) return;
+    if (b.matches(':hover') || b === doc.activeElement) return;
+    var gelo = b.querySelector('.gelo');
+    var limpar = function (el) { ['opacity', 'animation', 'transition', 'filter', 'transform', 'scale', 'translate'].forEach(function (p) { el.style.removeProperty(p); }); };
+    if (gelo) limpar(gelo);
+    Array.prototype.forEach.call(b.querySelectorAll('.gelo-cristal'), limpar);
+    b.classList.remove('derretido');
+    void b.offsetWidth;
+    b.classList.add('congelando', 'recongela');
+  }
+  var eventos = ['mouseenter', 'focus', 'touchstart'];
+  var saidas = ['mouseleave', 'blur'];
+  botoes.forEach(function (b) {
+    eventos.forEach(function (ev) { b.addEventListener(ev, derreter, ev === 'touchstart' ? { passive: true } : false); });
+    saidas.forEach(function (ev) { b.addEventListener(ev, recongelar); });
+  });
+  return function () {
+    if (obs) obs.disconnect();
+    botoes.forEach(function (b) { eventos.forEach(function (ev) { b.removeEventListener(ev, derreter); }); saidas.forEach(function (ev) { b.removeEventListener(ev, recongelar); }); b.removeAttribute('data-gelo'); });
+  };
+}
+iniciarOnda(document, window);
+iniciarGelo(document, window);
+</script>
+<script>
+(function () {
+  var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fino || calmo || !document.body.animate) return;
+  var cores = ['#f5a9bc', '#e06d53', '#a8432d', '#f5a9bc'];
+  var camada = document.createElement('div');
+  camada.setAttribute('aria-hidden', 'true');
+  camada.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden';
+  document.body.appendChild(camada);
+  var NS = 'http://www.w3.org/2000/svg';
+  var ultX = -999, ultY = -999, ultT = 0, vivas = 0;
+  function estrela(x, y) {
+    if (vivas > 40) return;
+    var tam = 10 + Math.random() * 12;
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('width', tam);
+    svg.setAttribute('height', tam);
+    svg.style.cssText = 'position:absolute;left:' + (x - tam / 2) + 'px;top:' + (y - tam / 2) + 'px;color:' + cores[(Math.random() * cores.length) | 0] + ';filter:drop-shadow(0 0 4px rgba(245,169,188,.6))';
+    var p = document.createElementNS(NS, 'path');
+    p.setAttribute('fill', 'currentColor');
+    p.setAttribute('d', 'M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z');
+    svg.appendChild(p);
+    camada.appendChild(svg);
+    vivas++;
+    var dx = (Math.random() - 0.5) * 50, dy = 30 + Math.random() * 50, giro = (Math.random() - 0.5) * 220;
+    var a = svg.animate([
+      { transform: 'translate(0,0) scale(0.2) rotate(0deg)', opacity: 0 },
+      { transform: 'translate(' + dx * 0.2 + 'px,' + dy * 0.1 + 'px) scale(1) rotate(' + giro * 0.3 + 'deg)', opacity: 1, offset: 0.15 },
+      { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(0.4) rotate(' + giro + 'deg)', opacity: 0 }
+    ], { duration: 900 + Math.random() * 500, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    a.onfinish = function () { svg.remove(); vivas--; };
+  }
+  window.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var agora = performance.now();
+    var d = Math.hypot(e.clientX - ultX, e.clientY - ultY);
+    if (d < 28 && agora - ultT < 120) return;
+    ultX = e.clientX; ultY = e.clientY; ultT = agora;
+    estrela(e.clientX, e.clientY);
+  }, { passive: true });
+})();
+</script>
+<script>
+(function(){
+  var raiz=document.documentElement;
+  function esconder(){setTimeout(function(){raiz.classList.remove('cereja')},260)}
+  if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',esconder)}else{esconder()}
+  window.addEventListener('pageshow',function(e){if(e.persisted)raiz.classList.remove('cereja')});
+  document.addEventListener('click',function(e){
+    if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+    var a=e.target.closest&&e.target.closest('a[href]');
+    if(!a||a.target)return;
+    var url;try{url=new URL(a.getAttribute('href'),location.href)}catch(x){return}
+    if(url.origin!==location.origin||!/\.html$/.test(url.pathname))return;
+    if(url.pathname===location.pathname)return;
+    e.preventDefault();
+    try{sessionStorage.setItem('cereja','1')}catch(x){}
+    raiz.classList.add('cereja');
+    setTimeout(function(){location.href=url.href},300);
+  });
+})();
+</script>
+</body>
+</html>
